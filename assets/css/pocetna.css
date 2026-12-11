@@ -888,6 +888,20 @@
         font-size: 18px;
         line-height: 1.5;
     }
+
+    .hero-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-bottom span:last-child {
+        display: none;
+    }
+
+    .hero-bottom span {
+        letter-spacing: 1.5px;
+    }
+
     .features-container {
         gap: 18px;
     }
