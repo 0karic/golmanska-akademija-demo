@@ -21,118 +21,6 @@ if(backToTopBtn) {
     });
 }
 
-// kartice za recenzije
-const reviews = [
-    {
-        name: "Veljko Ilić",
-        image: "assets/img/veljkoilic.webp",
-        text: "Najviše mi je značilo to što smo na svakom treningu radili na konkretnim detaljima koji su mi nedostajali u igri.",
-        role: "Bivši polaznik akademije",
-        rating: 5
-    },
-    {
-        name: "Aleksandar Kahriman",
-        image: "assets/img/kahriman.webp",
-        text: "Treninzi su uvek bili dobro organizovani, a treneri su znali kako da izvuku maksimum iz svakog od nas.",
-        role: "Bivši polaznik akademije",
-        rating: 5
-    },
-    {
-        name: "Ema Aleksić",
-        image: "assets/img/ema.webp",
-        text: "Kroz treninge sam stekla više sigurnosti na golu i naučila da bolje reagujem u različitim situacijama.",
-        role: "Bivša polaznica akademije",
-        rating: 5
-    },
-    {
-        name: "Zoran Popović",
-        image: "assets/img/zoran2.webp",
-        text: "Posebno mi se dopalo što nijedan trening nije bio isti. Uvek smo imali nove zadatke i priliku da naučimo nešto drugačije.",
-        role: "Trenirao kod Bojana",
-        rating: 5
-    },
-    {
-        name: "Milan Borjan",
-        image: "assets/img/milanborjan.webp",
-        text: "Rad sa trenerima iz akademije mi je pružio priliku da dodatno usavršim tehniku, upoznam druge golmane i steknem nova iskustva.",
-        role: "Trenirao kod Bojana",
-        rating: 5
-    }
-];
-
-const track = document.getElementById("testimonialTrack");
-const prevButton = document.getElementById("prevReview");
-const nextButton = document.getElementById("nextReview");
-
-let activeIndex = 0;
-
-function createReviews() {
-    reviews.forEach((review, index) => {
-        const card = document.createElement("div");
-
-        card.className = "testimonial-card";
-        card.dataset.index = index;
-
-        card.innerHTML = `
-            <div>
-                <div class="testimonial-stars" aria-label="Ocena: ${review.rating} od 5">
-                    ${"★".repeat(review.rating)}
-                </div>
-
-                <p class="testimonial-text">"${review.text}"</p>
-            </div>
-            <div class="testimonial-author">
-                <img src="${review.image}" alt="${review.name}" loading="lazy">
-                <div class="author-info">
-                    <h3>${review.name}</h3>
-                    <span>${review.role}</span>
-                </div>
-            </div>
-        `;
-
-        track.appendChild(card);
-    });
-}
-
-function setActive(index) {
-    activeIndex = (index + reviews.length) % reviews.length;
-
-    const cards = document.querySelectorAll(".testimonial-card");
-    const leftIndex = (activeIndex - 1 + reviews.length) % reviews.length;
-    const rightIndex = (activeIndex + 1) % reviews.length;
-
-    cards.forEach((card, i) => {
-
-        card.classList.remove("prev", "active", "next");
-        
-        if (i === leftIndex) {
-            card.classList.add("prev");
-        }
-
-        if (i === activeIndex) {
-            card.classList.add("active");
-        }
-
-        if (i === rightIndex) {
-            card.classList.add("next");
-        }
-    });
-}
-
-if (track && prevButton && nextButton) {
-
-    createReviews();
-    setActive(0);
-
-    prevButton.addEventListener("click", () => {
-        setActive(activeIndex - 1);
-    })
-
-    nextButton.addEventListener("click", () => {
-        setActive(activeIndex + 1);
-    })
-}
-
 
 // validacija forme - kontakt stranica
 const btnPosalji = document.getElementById("dugme");
@@ -291,14 +179,14 @@ const treneri = [
         ime: "Mihailo",
         prezime: "Janković",
         uloga: "Trener",
-        slika: "nemaslike.jpg"
-    },
-    {
-        ime: "Pep",
-        prezime: "Guardiola",
-        uloga: "Trener",
-        slika: "nemaslike.jpg"
+        slika: "noprofilepic.webp"
     }
+    // {
+    //     ime: "Ime",
+    //     prezime: "Prezime",
+    //     uloga: "Trener",
+    //     slika: "nemaslike.jpg"
+    // }
 ];
 
 const teamGrid = document.querySelector("#team-grid");

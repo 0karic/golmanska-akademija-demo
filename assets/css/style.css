@@ -115,18 +115,28 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    text-decoration: none;
-    flex-shrink: 0;
+    height: 100%;
 }
 
-#logo a {
-    text-decoration: none;
+#logo > a {
+    display: flex;
+    align-items: center;
+    height: 100%;
 }
 
 #logo img {
-    height: 65px;
+    display: block;
     width: 65px;
+    height: 65px;
     object-fit: contain;
+}
+
+.logo-text a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
 }
 
 .logo-text {

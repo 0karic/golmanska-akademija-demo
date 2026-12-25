@@ -87,28 +87,10 @@
 .price-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 20px;
-    flex-wrap: wrap;
     padding-top: 25px;
     border-top: 1px solid var(--border);
     width: 100%;
-}
-
-.camp-price-value {
-    display: block;
-    color: var(--lightblue);
-    font-family: "Oswald", sans-serif;
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1;
-}  
-
-.camp-price-text {
-    display: block;
-    margin-top: 6px;
-    color: var(--text-muted);
-    font-size: 13px;
 }
 
 .camp-btn {
@@ -125,12 +107,27 @@
     font-weight: 600;
     letter-spacing: 1.5px;
     border-radius: 5px;
-    transition: all .3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.camp-btn svg {
+    transition: transform 0.3s ease;
 }
 
 .camp-btn:hover {
     background-color: var(--lightblue);
-    gap: 18px;
+}
+
+.camp-btn:hover svg {
+    transform: translateX(4px);
+}
+
+.price-row .camp-price-note {
+    margin: 0;
+    max-width: 340px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.55;
 }
 
 /* HOTEL */
@@ -488,6 +485,16 @@
         font-size: 34px;
     }
 
+    .price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .price-row .camp-price-note {
+        max-width: none;
+    }
+
     #faq-camp {
         padding: 65px 6%;
     }
@@ -531,3 +538,5 @@
         font-size: 15px;
     }
 }
+
+
